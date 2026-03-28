@@ -39,11 +39,15 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+        working-directory: .
 
       - name: Build WASM
-        run: npm run build:wasm
+        run: wasm-pack build ../core --target bundler
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Build Vite App
         run: npm run build
