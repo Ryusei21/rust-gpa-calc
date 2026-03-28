@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { SubjectEntry } from '../types';
-import init, { calculate_gpa } from 'rust-gpa-core';
-import wasmUrl from 'rust-gpa-core/rust_gpa_core_bg.wasm?url';
+import { calculate_gpa } from 'rust-gpa-core';
 import { generatePDF } from '../utils/pdfGenerator';
 import { saveSubjects } from '../utils/storage';
 import { convertScoreToPoint } from '../utils/gradeConversion';
@@ -23,17 +22,7 @@ export const GPACalculator: React.FC = () => {
     const [pdfUseGradePoint, setPdfUseGradePoint] = useState(false);
 
     useEffect(() => {
-        const loadWasm = async () => {
-            try {
-                // Explicitly load the Wasm binary
-                await init(wasmUrl);
-                setIsWasmReady(true);
-            } catch (e) {
-                console.error("Failed to load Wasm:", e);
-                setError(`Failed to load Wasm module: ${e}`);
-            }
-        };
-        loadWasm();
+        setIsWasmReady(true);
 
         // Load preset data (overwrite localStorage for accurate report)
         const presetSubjects: SubjectEntry[] = [
